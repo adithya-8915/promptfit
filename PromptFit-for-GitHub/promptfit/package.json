@@ -1,0 +1,13 @@
+{
+  "name": "promptfit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PromptFit - turn simple everyday words into short, token-efficient AI prompts.",
+  "scripts": {
+    "start": "bun server.ts",
+    "test": "bun test",
+    "benchmark": "bun tests/benchmark.js",
+    "screenshots": "bun scripts/screenshots.mjs"
+  }
+}

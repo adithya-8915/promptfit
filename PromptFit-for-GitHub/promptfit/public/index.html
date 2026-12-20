@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromptFit — Turn simple words into smart AI prompts</title>
+  <meta name="description" content="PromptFit turns everyday words into short, clear AI prompts. It cuts token use, fits a token budget, and runs fully in your browser for free." />
+  <meta name="theme-color" content="#4b2ee8" />
+  <meta property="og:title" content="PromptFit — Turn simple words into smart AI prompts" />
+  <meta property="og:description" content="Type it simply. Get a short, clear AI prompt that saves tokens. Free, private, runs in your browser." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><span class="logo">✦</span><span>Prompt<span class="accent">Fit</span></span></div>
+        <span class="pill">Private · runs in your browser</span>
+      </div>
+      <div class="hero-copy">
+        <h1>Type it simply.<br />Get a prompt that <span class="grad">saves tokens</span>.</h1>
+        <p>PromptFit turns everyday words into short, clear AI prompts. Get better answers with fewer tokens and fewer retries.</p>
+        <div class="hero-tags">
+          <span class="tag">Fewer tokens</span>
+          <span class="tag">Clearer answers</span>
+          <span class="tag">Token budget</span>
+          <span class="tag">Free</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="app">
+    <section class="grid">
+      <!-- INPUT -->
+      <div class="card input-card">
+        <div class="card-head">
+          <h2><span class="step">1</span> Type your prompt in plain English</h2>
+        </div>
+        <p class="hint">No rules. Write like you talk. We clean it up.</p>
+
+        <div class="textarea-wrap">
+          <textarea id="input" maxlength="2000" aria-label="Your prompt in plain English" aria-describedby="inputMeta" placeholder="Example: Hey can you please help me write a nice email to my boss asking for 2 days off..."></textarea>
+          <div class="input-meta" id="inputMeta"><span id="inTokens">0 tokens</span><span class="dot">·</span><span id="inChars">0 characters</span></div>
+        </div>
+
+        <div class="examples">
+          <span class="ex-label">Try one:</span>
+          <div id="examples" class="ex-list"></div>
+        </div>
+
+        <button id="go" class="btn-primary" type="button">Optimize my prompt <span class="arrow">→</span></button>
+        <p class="kbd-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to optimize.</p>
+
+        <div class="finetune">
+          <div class="ft-title">Fine-tune <span>(optional)</span></div>
+          <div class="ft-row">
+            <span class="ft-label">Tone</span>
+            <div class="chips">
+              <button type="button" class="chip" data-group="tone" data-value="formal">Formal</button>
+              <button type="button" class="chip" data-group="tone" data-value="casual">Casual</button>
+              <button type="button" class="chip" data-group="tone" data-value="friendly">Friendly</button>
+              <button type="button" class="chip" data-group="tone" data-value="direct">Direct</button>
+            </div>
+          </div>
+          <div class="ft-row">
+            <span class="ft-label">Length</span>
+            <div class="chips">
+              <button type="button" class="chip" data-group="length" data-value="short">Short</button>
+              <button type="button" class="chip" data-group="length" data-value="medium">Medium</button>
+              <button type="button" class="chip" data-group="length" data-value="detailed">Detailed</button>
+            </div>
+          </div>
+          <div class="ft-row">
+            <span class="ft-label">Audience</span>
+            <div class="chips">
+              <button type="button" class="chip active" data-group="audience" data-value="general">General</button>
+              <button type="button" class="chip" data-group="audience" data-value="beginner">Beginners</button>
+              <button type="button" class="chip" data-group="audience" data-value="student">Students</button>
+              <button type="button" class="chip" data-group="audience" data-value="expert">Experts</button>
+              <button type="button" class="chip" data-group="audience" data-value="customer">Customers</button>
+            </div>
+          </div>
+          <div class="ft-row">
+            <span class="ft-label">Format</span>
+            <div class="chips">
+              <button type="button" class="chip" data-group="format" data-value="text">Plain text</button>
+              <button type="button" class="chip" data-group="format" data-value="bullets">Bullets</button>
+              <button type="button" class="chip" data-group="format" data-value="steps">Steps</button>
+              <button type="button" class="chip" data-group="format" data-value="table">Table</button>
+              <button type="button" class="chip" data-group="format" data-value="code">Code</button>
+            </div>
+          </div>
+          <div class="ft-row">
+            <span class="ft-label">Extra</span>
+            <div class="chips">
+              <button type="button" class="chip" data-group="ask" data-value="1">Ask if unclear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="card result-card">
+        <div class="card-head result-head">
+          <h2><span class="step">2</span> Your optimized prompt</h2>
+          <span id="taskBadge" class="badge" aria-live="polite" hidden></span>
+        </div>
+
+        <div id="empty" class="empty">
+          <div class="empty-icon">✨</div>
+          <p class="empty-title">Your clean prompt will appear here</p>
+          <ul class="empty-list">
+            <li>Shorter prompt, fewer wasted tokens</li>
+            <li>Clear role, task and rules</li>
+            <li>Token budget to keep it tight</li>
+          </ul>
+        </div>
+
+        <div id="result" hidden>
+          <div class="prompt-box">
+            <pre id="prompt" class="prompt-text" tabindex="0" aria-label="Optimized prompt"></pre>
+            <button id="copy" class="copy-btn" type="button" title="Copy prompt">Copy</button>
+            <span id="copyStatus" class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="budget-row">
+            <span class="budget-label">Token budget</span>
+            <div class="seg" role="group" aria-label="Token budget">
+              <button type="button" class="active" data-budget="auto" aria-pressed="true">Auto</button>
+              <button type="button" data-budget="25" aria-pressed="false">25</button>
+              <button type="button" data-budget="40" aria-pressed="false">40</button>
+              <button type="button" data-budget="60" aria-pressed="false">60</button>
+              <button type="button" data-budget="80" aria-pressed="false">80</button>
+            </div>
+          </div>
+          <p id="budgetNote" class="budget-note" hidden></p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-val" id="sBefore">0</div>
+              <div class="stat-lab">Tokens before</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val teal" id="sAfter">0</div>
+              <div class="stat-lab">Tokens after</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val" id="sSaved">0%</div>
+              <div class="stat-lab" id="sSavedLabel">Tokens saved</div>
+            </div>
+            <div class="stat score-stat">
+              <div class="ring" id="scoreRing" style="--p: 0">
+                <div class="ring-in"><span id="scoreNum">0</span></div>
+              </div>
+              <div class="stat-lab">Prompt score <span class="delta" id="scoreDelta"></span></div>
+            </div>
+          </div>
+
+          <div class="save-line" id="saveLine"></div>
+
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-name">Clarity</span>
+              <div class="track" aria-hidden="true"><i id="barClarity"></i></div>
+              <b id="pctClarity">0%</b>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Specificity</span>
+              <div class="track" aria-hidden="true"><i id="barSpecificity"></i></div>
+              <b id="pctSpecificity">0%</b>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Token efficiency</span>
+              <div class="track" aria-hidden="true"><i id="barEconomy"></i></div>
+              <b id="pctEconomy">0%</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid lower result-only">
+      <!-- WHAT CHANGED -->
+      <div class="card">
+        <div class="card-head"><h2><span class="step">3</span> What changed</h2></div>
+
+        <div class="change-block">
+          <h3>Fluff removed</h3>
+          <div id="removedList" class="tag-list"></div>
+          <p id="removedNone" class="muted" hidden>No filler words found. Your prompt was already clean.</p>
+        </div>
+
+        <div class="change-block">
+          <h3>Wordy phrases shortened</h3>
+          <div id="swapsList" class="tag-list"></div>
+          <p id="swapsNone" class="muted" hidden>No long phrases to shorten.</p>
+        </div>
+
+        <div class="change-block">
+          <h3>Vague words to sharpen</h3>
+          <div id="vagueList" class="vague-list"></div>
+          <p id="vagueNone" class="muted" hidden>No vague words found. Good job.</p>
+        </div>
+      </div>
+
+      <!-- AI WILL DO -->
+      <div class="card explain-card">
+        <div class="card-head"><h2><span class="step">4</span> What your AI will do</h2></div>
+        <p class="hint">A plain-English preview of the prompt, so you can check it before you send it.</p>
+        <div class="explain-box">
+          <div class="explain-icon">🤖</div>
+          <p id="explain" class="explain-text"></p>
+        </div>
+        <div class="why">
+          <h3>Why this saves tokens</h3>
+          <p>Short prompts cost less. Clear prompts get the right answer on the first try, so you do not need to ask again and again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div class="card-head between">
+        <h2>Recent prompts</h2>
+        <button id="clearHistory" class="link-btn" type="button">Clear all</button>
+      </div>
+      <div id="history" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    PromptFit · Built for everyone. Your prompts stay on this device.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
